@@ -147,6 +147,11 @@ article,
 article {
   margin: 8px 0;
 }
+article.urgent {
+  border-color: #c35b31;
+  border-left-width: 6px;
+  background: #fff6f1;
+}
 .use label {
   max-width: 120px;
 }

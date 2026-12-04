@@ -400,7 +400,9 @@ function Kitchen({ session }: { session: Session }) {
               </p>
             )}
             {visible.map((i) => (
-              <article key={i.id}>
+              <article
+              key={i.id}
+              className={i.expiresOn && i.expiresOn <= localDate(3) ? "urgent" : undefined}>
                 <div>
                   <h2>{i.name}</h2>
                   <span>
