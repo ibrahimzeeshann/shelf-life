@@ -21,3 +21,4 @@ A shared fridge for roommates, built with Next.js App Router, React, TypeScript 
 
 ## Deploy for the showcase
 Push the project files to the team's GitHub repository and import it into the team's Vercel account as a Next.js project. Set the same two environment variables in Vercel before building. Set the Supabase Auth Site URL to the deployed app URL for production confirmation links. Run the two-account walkthrough on the deployed URL before recording. Build locally with `npm run build`.
+# shelf-life
