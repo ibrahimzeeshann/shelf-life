@@ -65,6 +65,10 @@ async function route(req: Request, ctx: Context) {
         .throwOnError();
       return Response.json(data, { status: join ? 200 : 201 });
     }
+    if (!post && resource === "households" && path.length === 3 && isUUID(id) && action === "members") {
+      const { data } = await db.rpc("fridge_members", { fridge: id }).throwOnError();
+      return Response.json(data, { headers: { "Cache-Control": "private, no-store" } });
+    }
     if (
       resource === "households" &&
       isUUID(id) &&

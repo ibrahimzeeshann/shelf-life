@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { Members, type MembersData } from "./members";
 import { connect } from "@/lib/db";
 
 type House = { id: string; name: string; inviteCode: string };
@@ -160,6 +161,7 @@ export default function Home() {
   );
 }
 function Kitchen({ session }: { session: Session }) {
+  const [members, setMembers] = useState<MembersData | null>(null);
   const [houses, setHouses] = useState<House[]>([]),
     [house, setHouse] = useState<House | null>(null),
     [items, setItems] = useState<Item[]>([]);
@@ -212,6 +214,7 @@ function Kitchen({ session }: { session: Session }) {
       api("households/" + id),
       api("households/" + id + "/items"),
     ]);
+    setMembers(null);
     setHouse(h);
     setItems(stock.items);
     setAdding(false);
@@ -300,6 +303,15 @@ function Kitchen({ session }: { session: Session }) {
             <p>
               Invite code <strong>{house.inviteCode}</strong>
             </p>
+            <nav className="fridge-views" aria-label="Fridge views">
+              <button aria-pressed={!members} className={members ? "quiet" : ""}
+                onClick={() => { setMembers(null); setMsg(""); }}>Inventory</button>
+              <button aria-pressed={!!members} className={members ? "" : "quiet"}
+                onClick={() => run(async () => {
+                  setMembers(await api("households/" + house.id + "/members"));
+                })}>Members</button>
+            </nav>
+            {members ? <Members data={members} /> : <>
             <div className="toolbar">
               <div className="switch">
                 {["All items", "Use Soon"].map((v, i) => (
@@ -462,6 +474,7 @@ function Kitchen({ session }: { session: Session }) {
                 )}
               </article>
             ))}
+            </>}
           </>
         )}
       </fieldset>
